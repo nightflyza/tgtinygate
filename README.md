@@ -4,7 +4,7 @@ A tiny PHP gateway for receiving and forwarding Telegram bot webhooks to a priva
 ## System requirements
 
   * Apache 2.4 web server
-  * PHP 5.3-8.4 + CURL extension
+  * PHP 5.3-8.5 + CURL extension
 
 ## Configuration
 
