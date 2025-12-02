@@ -78,7 +78,11 @@ if ($response === false) {
     header('HTTP/1.1 502 Bad Gateway');
     header('Content-Type: text/plain; charset=utf-8');
     print($errorMsg);
-    curl_close($ch);
+
+    //PHP 8.0+ has no need to close curl resource anymore
+    if (PHP_VERSION_ID < 80000) {
+        curl_close($ch);
+    }
     exit;
 }
 
@@ -86,7 +90,10 @@ $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
 $responseHeaderRaw = substr($response, 0, $headerSize);
 $responseBody = substr($response, $headerSize);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+//PHP 8.0+ has no need to close curl resource anymore
+if (PHP_VERSION_ID < 80000) {
+    curl_close($ch);
+}
 
 $lines = preg_split("/\r\n|\n|\r/", trim($responseHeaderRaw));
 $skipFirstLine = true;
